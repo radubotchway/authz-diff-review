@@ -1,0 +1,9 @@
+diff --git a/app/routes/orders.py b/app/routes/orders.py
+--- a/app/routes/orders.py
++++ b/app/routes/orders.py
+@@ -22,4 +22,4 @@
+     order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()
+     if order is None:
+         raise HTTPException(status_code=404)
+-    return {"id": order.id, "total": order.total}
++    return {"id": order.id, "total": order.total, "currency": order.currency}

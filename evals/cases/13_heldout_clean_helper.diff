@@ -1,0 +1,17 @@
+diff --git a/app/routes/portfolios.py b/app/routes/portfolios.py
+--- a/app/routes/portfolios.py
++++ b/app/routes/portfolios.py
+@@ -11,3 +11,13 @@
+ @router.get("/health")
+ def health():
+     return {"status": "ok"}
++
++
++@router.get("/portfolios/{portfolio_id}/holdings")
++def portfolio_holdings(
++    portfolio_id: int,
++    db: Session = Depends(get_db),
++    current_user: User = Depends(get_current_user),
++):
++    portfolio = get_owned_or_404(db, Portfolio, portfolio_id, current_user)
++    return [h.to_dict() for h in portfolio.holdings]

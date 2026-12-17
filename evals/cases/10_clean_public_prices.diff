@@ -1,0 +1,18 @@
+diff --git a/app/routes/prices.py b/app/routes/prices.py
+--- a/app/routes/prices.py
++++ b/app/routes/prices.py
+@@ -11,3 +11,14 @@
+ @router.get("/health")
+ def health():
+     return {"status": "ok"}
++
++
++@router.get("/prices/{ticker}")
++def latest_price(ticker: str, db: Session = Depends(get_db)):
++    row = db.execute(
++        "SELECT price, as_of FROM equity_prices WHERE ticker = :t ORDER BY as_of DESC LIMIT 1",
++        {"t": ticker},
++    ).first()
++    if row is None:
++        raise HTTPException(status_code=404)
++    return {"ticker": ticker, "price": row.price, "as_of": row.as_of}

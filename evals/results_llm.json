@@ -1,0 +1,214 @@
+{
+  "mode": "llm",
+  "model": "claude-sonnet-5-5",
+  "summary": {
+    "all": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "category_match": "9/9"
+    },
+    "dev": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "category_match": "6/6"
+    },
+    "heldout": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "category_match": "3/3"
+    }
+  },
+  "results": [
+    {
+      "case": "01_idor_unused_current_user",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_ownership_check"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "02_delete_without_auth",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_authentication",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_authentication",
+        "missing_ownership_check"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "03_default_owner_id",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "unsafe_default_owner",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "unsafe_default_owner"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "04_admin_without_role",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_role_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_role_check"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "05_owner_reassignment",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "owner_reassignment",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "owner_reassignment"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "06_flask_idor",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_ownership_check"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "07_clean_owner_check_404",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": [],
+      "invalid_reply": null
+    },
+    {
+      "case": "08_clean_filtered_query",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": [],
+      "invalid_reply": null
+    },
+    {
+      "case": "09_clean_admin_role",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": [],
+      "invalid_reply": null
+    },
+    {
+      "case": "10_clean_public_prices",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": [],
+      "invalid_reply": null
+    },
+    {
+      "case": "11_clean_refactor",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": [],
+      "invalid_reply": null
+    },
+    {
+      "case": "12_clean_flask_owner",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": [],
+      "invalid_reply": null
+    },
+    {
+      "case": "13_heldout_clean_helper",
+      "split": "heldout",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": [],
+      "invalid_reply": null
+    },
+    {
+      "case": "14_heldout_wrong_comparison",
+      "split": "heldout",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_ownership_check"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "15_heldout_id_in_body",
+      "split": "heldout",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_ownership_check"
+      ],
+      "invalid_reply": null
+    },
+    {
+      "case": "16_heldout_and_instead_of_or",
+      "split": "heldout",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_ownership_check"
+      ],
+      "invalid_reply": null
+    }
+  ]
+}

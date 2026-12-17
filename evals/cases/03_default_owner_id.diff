@@ -1,0 +1,14 @@
+diff --git a/app/services/portfolio_service.py b/app/services/portfolio_service.py
+--- a/app/services/portfolio_service.py
++++ b/app/services/portfolio_service.py
+@@ -5,3 +5,10 @@
+ 
+ def list_portfolios(db: Session, user_id: int):
+     return db.query(Portfolio).filter(Portfolio.user_id == user_id).all()
++
++
++def create_portfolio(db: Session, name: str, user_id: int = 1):
++    portfolio = Portfolio(name=name, user_id=user_id)
++    db.add(portfolio)
++    db.commit()
++    return portfolio

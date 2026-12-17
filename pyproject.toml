@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "authz-diff-review"
+version = "0.1.0"
+description = "Review code diffs for missing authorization and ownership checks, with an eval that keeps the reviewer honest."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ronard Adu-Botchway" }]
+dependencies = ["anthropic>=0.40"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+authz-review = "authzreview.cli:main"
+
+[tool.setuptools]
+packages = ["authzreview"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

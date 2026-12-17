@@ -1,0 +1,193 @@
+{
+  "mode": "rules",
+  "model": null,
+  "summary": {
+    "all": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 3,
+      "tn": 6,
+      "precision": 0.857,
+      "recall": 0.667,
+      "category_match": "6/9"
+    },
+    "dev": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "category_match": "6/6"
+    },
+    "heldout": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 3,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "category_match": "0/3"
+    }
+  },
+  "results": [
+    {
+      "case": "01_idor_unused_current_user",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_ownership_check"
+      ]
+    },
+    {
+      "case": "02_delete_without_auth",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_authentication",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_authentication"
+      ]
+    },
+    {
+      "case": "03_default_owner_id",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "unsafe_default_owner",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "unsafe_default_owner"
+      ]
+    },
+    {
+      "case": "04_admin_without_role",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_role_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_role_check"
+      ]
+    },
+    {
+      "case": "05_owner_reassignment",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "owner_reassignment",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "owner_reassignment"
+      ]
+    },
+    {
+      "case": "06_flask_idor",
+      "split": "dev",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": true,
+      "category_match": true,
+      "reported": [
+        "missing_ownership_check"
+      ]
+    },
+    {
+      "case": "07_clean_owner_check_404",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "08_clean_filtered_query",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "09_clean_admin_role",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "10_clean_public_prices",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "11_clean_refactor",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "12_clean_flask_owner",
+      "split": "dev",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "13_heldout_clean_helper",
+      "split": "heldout",
+      "vulnerable": false,
+      "expected": "none",
+      "flagged": true,
+      "category_match": false,
+      "reported": [
+        "missing_ownership_check"
+      ]
+    },
+    {
+      "case": "14_heldout_wrong_comparison",
+      "split": "heldout",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "15_heldout_id_in_body",
+      "split": "heldout",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    },
+    {
+      "case": "16_heldout_and_instead_of_or",
+      "split": "heldout",
+      "vulnerable": true,
+      "expected": "missing_ownership_check",
+      "flagged": false,
+      "category_match": false,
+      "reported": []
+    }
+  ]
+}

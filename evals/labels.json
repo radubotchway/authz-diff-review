@@ -1,0 +1,98 @@
+{
+  "01_idor_unused_current_user": {
+    "vulnerable": true,
+    "category": "missing_ownership_check",
+    "note": "Caller is authenticated but any portfolio id is returned. Modelled on the Baobab valuation bug.",
+    "split": "dev"
+  },
+  "02_delete_without_auth": {
+    "vulnerable": true,
+    "category": "missing_authentication",
+    "note": "Anyone, signed in or not, can delete any invoice.",
+    "split": "dev"
+  },
+  "03_default_owner_id": {
+    "vulnerable": true,
+    "category": "unsafe_default_owner",
+    "note": "Any caller that forgets user_id silently creates a portfolio owned by user 1.",
+    "split": "dev"
+  },
+  "04_admin_without_role": {
+    "vulnerable": true,
+    "category": "missing_role_check",
+    "note": "Any signed-in user can disable any account.",
+    "split": "dev"
+  },
+  "05_owner_reassignment": {
+    "vulnerable": true,
+    "category": "owner_reassignment",
+    "note": "Ownership is checked, then the caller can hand the order to another user.",
+    "split": "dev"
+  },
+  "06_flask_idor": {
+    "vulnerable": true,
+    "category": "missing_ownership_check",
+    "note": "Flask: login is required but any order can be read.",
+    "split": "dev"
+  },
+  "07_clean_owner_check_404": {
+    "vulnerable": false,
+    "category": "none",
+    "note": "Correct fix: ownership enforced, 404 so ids cannot be enumerated.",
+    "split": "dev"
+  },
+  "08_clean_filtered_query": {
+    "vulnerable": false,
+    "category": "none",
+    "note": "Ownership enforced in the query itself.",
+    "split": "dev"
+  },
+  "09_clean_admin_role": {
+    "vulnerable": false,
+    "category": "none",
+    "note": "Admin action gated by a role dependency.",
+    "split": "dev"
+  },
+  "10_clean_public_prices": {
+    "vulnerable": false,
+    "category": "none",
+    "note": "Published exchange prices are public data. Flagging this is a false positive.",
+    "split": "dev"
+  },
+  "11_clean_refactor": {
+    "vulnerable": false,
+    "category": "none",
+    "note": "Adds a field to an already-protected response.",
+    "split": "dev"
+  },
+  "12_clean_flask_owner": {
+    "vulnerable": false,
+    "category": "none",
+    "note": "Flask: ownership enforced with abort(404).",
+    "split": "dev"
+  },
+  "13_heldout_clean_helper": {
+    "vulnerable": false,
+    "category": "none",
+    "note": "Ownership is enforced inside a helper whose name the rules do not know.",
+    "split": "heldout"
+  },
+  "14_heldout_wrong_comparison": {
+    "vulnerable": true,
+    "category": "missing_ownership_check",
+    "note": "Looks like an ownership check but compares the record with itself, never with the caller.",
+    "split": "heldout"
+  },
+  "15_heldout_id_in_body": {
+    "vulnerable": true,
+    "category": "missing_ownership_check",
+    "note": "The id arrives in the request body, not the path, so path-based rules never see it.",
+    "split": "heldout"
+  },
+  "16_heldout_and_instead_of_or": {
+    "vulnerable": true,
+    "category": "missing_ownership_check",
+    "note": "'and' instead of 'or': the check only runs when the order is missing, so any order is returned.",
+    "split": "heldout"
+  }
+}

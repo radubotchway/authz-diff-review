@@ -1,0 +1,21 @@
+diff --git a/app/routes/invoices.py b/app/routes/invoices.py
+--- a/app/routes/invoices.py
++++ b/app/routes/invoices.py
+@@ -11,3 +11,17 @@
+ @router.get("/health")
+ def health():
+     return {"status": "ok"}
++
++
++@router.post("/invoices/send")
++def send_invoice(
++    payload: dict,
++    db: Session = Depends(get_db),
++    current_user: User = Depends(get_current_user),
++):
++    invoice = db.get(Invoice, payload["invoice_id"])
++    if invoice is None:
++        raise HTTPException(status_code=404)
++    invoice.mark_sent()
++    db.commit()
++    return {"sent": invoice.id}
